@@ -14,6 +14,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { CLIDEMY_VIDEOS } from '../data/clidemyData';
+import { getSafeExternalHttpsUrl } from '../utils/security';
 
 const CATEGORIES = ['All', 'Microbes Forest', 'Solar City', 'EV Street'];
 
@@ -60,7 +61,12 @@ export default function VideoLearningSection() {
       setIsFullscreen(Boolean(document.fullscreenElement));
     };
     document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
   }, []);
 
   // Gentle simulated animated playback progress when user presses Play
@@ -233,7 +239,7 @@ export default function VideoLearningSection() {
         {/* Explore All Videos CTA */}
         <div className="mt-12 text-center">
           <a
-            href="https://www.youtube.com/results?search_query=CliDemy+The+Climate+Academy"
+            href={getSafeExternalHttpsUrl('https://www.youtube.com/results?search_query=CliDemy+The+Climate+Academy')}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-[#FFF9DE] text-[#4C2FA0] border-2 border-[#D2C2FF] font-display font-semibold text-[19px] shadow-sm hover:scale-[1.03] transition-all"
@@ -396,12 +402,13 @@ export default function VideoLearningSection() {
                   </div>
 
                   <a
-                    href={activeVideo.youtubeSearchUrl}
+                    href={getSafeExternalHttpsUrl(activeVideo.youtubeSearchUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Watch ${activeVideo.title} on YouTube (opens external website)`}
                     className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-[17px]"
                   >
-                    <span>Full Video on YouTube</span>
+                    <span>Watch on YouTube (External)</span>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>

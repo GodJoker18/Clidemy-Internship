@@ -10,6 +10,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { PARENT_FAQS, LEARNING_WORLDS } from '../data/clidemyData';
+import { getSafeExternalHttpsUrl } from '../utils/security';
 
 export default function ParentsSection() {
   const [openFaq, setOpenFaq] = useState(0);
@@ -125,7 +126,7 @@ export default function ParentsSection() {
                   <span>ask@clidemy.com</span>
                 </a>
                 <a
-                  href="https://clidemy.com/"
+                  href={getSafeExternalHttpsUrl('https://clidemy.com/')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[48px] flex items-center gap-3 text-[#AEE2FF] hover:underline"
@@ -171,6 +172,32 @@ export default function ParentsSection() {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </div>
+
+        {/* Children's Privacy Promise */}
+        <div
+          id="privacy"
+          className="mt-8 bg-white rounded-[2rem] border-2 border-[#9CE5B4] p-6 sm:p-8 shadow-card"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-4xl">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E9F9EE] text-[#1E6F4E] text-[14px] font-extrabold">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>Children&apos;s Privacy Promise</span>
+              </span>
+              <h3 className="font-display text-[24px] sm:text-[26px] font-bold text-[#1E3A34]">
+                Privacy-First Exploration for Ages 3–8
+              </h3>
+              <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
+                This Clidemy site does <strong>not</strong> require child accounts, does{' '}
+                <strong>not</strong> collect names, emails, birth dates, locations, photos, or
+                voice recordings, and uses <strong>zero</strong> tracking cookies, analytics
+                scripts, or third-party ads. All games and Mission badges run locally in your
+                browser session only. Links labeled <em>YouTube</em> open an external third-party
+                platform governed by YouTube&apos;s own privacy policy.
+              </p>
             </div>
           </div>
         </div>

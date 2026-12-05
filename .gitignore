@@ -16,3 +16,9 @@ Thumbs.db
 !.vscode/extensions.json
 .env
 .env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.vercel

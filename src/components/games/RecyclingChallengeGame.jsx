@@ -153,9 +153,9 @@ export default function RecyclingChallengeGame({
                 onDrop={(e) => {
                   e.preventDefault();
                   setDragOverBin(null);
-                  const droppedId = e.dataTransfer.getData('text/plain');
-                  const droppedItem =
-                    remainingItems.find((i) => i.id === droppedId) || activeItem;
+                  const rawDroppedId = e.dataTransfer.getData('text/plain');
+                  if (typeof rawDroppedId !== 'string' || rawDroppedId.length > 40) return;
+                  const droppedItem = remainingItems.find((i) => i.id === rawDroppedId);
                   if (droppedItem) trySortItem(droppedItem, bin.id);
                 }}
                 className={`p-4 sm:p-5 rounded-3xl border-2 text-center transition-all ${bin.bg} ${

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Heart, Sparkles, Sun, Volume2, MessageCircleHeart, Compass } from 'lucide-react';
 import { RIYA_TRAITS } from '../data/clidemyData';
@@ -19,6 +19,14 @@ const RIYA_GREETINGS = [
 export default function MeetRiyaSection({ ageStage }) {
   const [greetingIndex, setGreetingIndex] = useState(0);
   const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   const handleReadAloud = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
