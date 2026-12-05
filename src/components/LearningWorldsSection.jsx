@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Compass, Sparkles, X, PlayCircle, Gamepad2, CheckCircle2 } from 'lucide-react';
+import { Compass, X, PlayCircle, Gamepad2, ArrowRight } from 'lucide-react';
 import { LEARNING_WORLDS } from '../data/clidemyData';
+
+const ACTION_LABELS = {
+  'microbes-forest': 'Explore Forest',
+  'solar-city': 'Explore Solar City',
+  'ev-street': 'Explore EV Street',
+  'ocean-adventure': 'Explore Ocean',
+};
 
 export default function LearningWorldsSection({ ageStage }) {
   const [selectedWorld, setSelectedWorld] = useState(null);
@@ -18,120 +25,99 @@ export default function LearningWorldsSection({ ageStage }) {
   return (
     <section
       id="worlds"
-      className="py-16 sm:py-24 bg-gradient-to-b from-[#FFFDF7] via-[#F2FAFF] to-[#FFFDF7]"
+      className="py-16 sm:py-24 bg-[#F2FAFF]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E9F9EE] border border-[#9CE5B4] text-[#1E6F4E] text-sm font-extrabold mb-3">
-            <Compass className="w-4 h-4" aria-hidden="true" />
-            Pick a Planet Adventure
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#AEE2FF] text-[#0E5A8A] text-[15px] font-extrabold mb-3">
+            <Compass className="w-5 h-5" aria-hidden="true" />
+            <span>4 Learning Worlds</span>
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E3A34]">
+          <h2 className="font-display text-[30px] sm:text-[36px] font-bold text-[#1E3A34]">
             Explore the Learning Worlds
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[#4A665F] font-semibold">
+          <p className="mt-3 text-[18px] sm:text-[20px] text-[#3E5B54] font-semibold">
             {ageStage === 'early'
-              ? 'Tap any magical world below for gentle stories and cozy nature surprises.'
-              : 'Discover how hidden microbes, bright sunshine, electric rides & ocean friends keep Earth healthy!'}
+              ? 'Tap any big picture card to visit a magical nature world!'
+              : 'Click any world card to discover how microbes, sunlight, electric rides, and oceans work.'}
           </p>
         </div>
 
-        {/* 4 Illustrated World Cards */}
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
-          {LEARNING_WORLDS.map((world, idx) => (
-            <motion.article
-              key={world.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              whileHover={{ y: -6 }}
-              className={`group rounded-[2.25rem] border-2 ${world.borderColor} bg-gradient-to-br ${world.bgGradient} p-5 sm:p-6 shadow-storybook flex flex-col justify-between transition-all`}
-            >
-              <div>
-                {/* World Illustration */}
-                <div className="relative rounded-3xl overflow-hidden mb-5 border-2 border-white shadow-sm bg-white">
-                  <img
-                    src={world.image}
-                    alt={`${world.title} – ${world.subtitle}`}
-                    className="w-full h-56 sm:h-64 object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+        {/* 4 Large Entire-Card-Clickable Illustrated World Cards */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {LEARNING_WORLDS.map((world, idx) => {
+            const ctaText = ACTION_LABELS[world.id] || `Explore ${world.title}`;
+            return (
+              <motion.button
+                key={world.id}
+                type="button"
+                onClick={() => setSelectedWorld(world)}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.99 }}
+                className={`group text-left rounded-[2.25rem] border-2 ${world.borderColor} bg-gradient-to-br ${world.bgGradient} p-5 sm:p-7 shadow-storybook flex flex-col justify-between transition-all cursor-pointer`}
+              >
+                <div className="w-full">
+                  {/* Large Clean Illustration (no overlaid clutter) */}
+                  <div className="rounded-3xl overflow-hidden mb-5 border-2 border-white shadow-sm bg-white">
+                    <img
+                      src={world.image}
+                      alt={`${world.title} – ${world.subtitle}`}
+                      className="w-full h-60 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* World Tag */}
                   <span
-                    className={`absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm ${world.badgeBg}`}
+                    className={`inline-block px-3.5 py-1 rounded-full text-[14px] font-extrabold mb-3 ${world.badgeBg}`}
                   >
                     {world.tag}
                   </span>
-                </div>
 
-                {/* Title & Subtitle */}
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A34]">
+                  {/* Large Readable Title */}
+                  <h3 className="font-display text-[24px] sm:text-[26px] font-bold text-[#1E3A34] mb-2">
                     {world.title}
                   </h3>
-                  <span className={`text-sm font-extrabold ${world.accentText}`}>
-                    {world.subtitle}
-                  </span>
-                </div>
 
-                <p className="text-base text-[#3E5B54] font-semibold leading-relaxed mb-4">
-                  {world.description}
-                </p>
-
-                {/* Age-tailored Mini Callout */}
-                <div className="bg-white/80 rounded-2xl p-3.5 border border-white mb-5">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#4A665F] mb-1">
-                    {ageStage === 'early' ? 'For Ages 3–5:' : 'For Ages 6–8:'}
-                  </p>
-                  <p className="text-sm font-bold text-[#1E3A34]">
+                  {/* One Short Simple Description */}
+                  <p className="text-[18px] text-[#3E5B54] font-semibold leading-relaxed mb-6">
                     {ageStage === 'early' ? world.ages3to5 : world.ages6to8}
                   </p>
                 </div>
-              </div>
 
-              {/* Card Footer CTA */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex flex-wrap gap-1.5">
-                  {world.highlights.map((item) => (
-                    <span
-                      key={item}
-                      className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/90 text-[#1E3A34] border border-black/5"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedWorld(world)}
-                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-full ${world.accentBg} text-white font-display font-semibold text-base shadow-md hover:brightness-105 active:scale-95 transition-all`}
+                {/* Clear Big Explore Button */}
+                <span
+                  className={`w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full ${world.accentBg} text-white font-display font-semibold text-[18px] sm:text-[19px] shadow-md group-hover:brightness-105 transition-all`}
                 >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>Explore {world.title}</span>
-                </button>
-              </div>
-            </motion.article>
-          ))}
+                  <span>{ctaText}</span>
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </span>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Interactive World Storybook Modal */}
+      {/* Interactive World Discovery Modal */}
       <AnimatePresence>
         {selectedWorld && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#1E3A34]/50 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#1E3A34]/55 backdrop-blur-sm flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="world-modal-title"
           >
             <motion.div
-              initial={{ scale: 0.92, y: 16 }}
+              initial={{ scale: 0.94, y: 14 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.92, y: 16 }}
-              className="bg-[#FFFDF7] border-4 border-white rounded-[2.25rem] max-w-2xl w-full overflow-hidden shadow-2xl"
+              exit={{ scale: 0.94, y: 14 }}
+              className="bg-[#FFFDF7] border-4 border-white rounded-[2.25rem] max-w-2xl w-full overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto"
             >
               <div className="relative">
                 <img
@@ -143,67 +129,53 @@ export default function LearningWorldsSection({ ageStage }) {
                   type="button"
                   onClick={() => setSelectedWorld(null)}
                   aria-label="Close world preview"
-                  className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/95 text-[#1E3A34] flex items-center justify-center shadow-md hover:bg-[#FFF0EC] transition-colors"
+                  className="absolute top-4 right-4 min-w-[48px] min-h-[48px] rounded-full bg-white text-[#1E3A34] flex items-center justify-center shadow-lg hover:bg-[#FFF0EC] transition-colors"
                 >
                   <X className="w-6 h-6" />
                 </button>
-                <span
-                  className={`absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm ${selectedWorld.badgeBg}`}
-                >
-                  {selectedWorld.tag}
-                </span>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-4">
+              <div className="p-6 sm:p-8 space-y-5">
                 <div>
+                  <span
+                    className={`inline-block px-3.5 py-1 rounded-full text-[14px] font-extrabold mb-2 ${selectedWorld.badgeBg}`}
+                  >
+                    {selectedWorld.tag}
+                  </span>
                   <h3
                     id="world-modal-title"
-                    className="font-display text-3xl font-bold text-[#1E3A34]"
+                    className="font-display text-[28px] sm:text-[32px] font-bold text-[#1E3A34]"
                   >
                     Welcome to {selectedWorld.title}!
                   </h3>
-                  <p className="text-base font-semibold text-[#3E5B54] mt-2 leading-relaxed">
+                  <p className="text-[18px] font-semibold text-[#3E5B54] mt-2 leading-relaxed">
                     {selectedWorld.description}
                   </p>
                 </div>
 
-                <div className="bg-[#FFF9DE] border-2 border-[#FFE47A] rounded-2xl p-4">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#A85000] mb-1">
-                    Riya’s Fun Discovery Fact
+                <div className="bg-[#FFF9DE] border-2 border-[#FFE47A] rounded-2xl p-4 sm:p-5">
+                  <p className="text-[14px] font-extrabold uppercase tracking-wider text-[#8A4600] mb-1">
+                    Riya’s Fun Fact
                   </p>
-                  <p className="text-sm sm:text-base font-bold text-[#1E3A34]">
-                    {selectedWorld.funFact}
-                  </p>
+                  <p className="text-[18px] font-bold text-[#1E3A34]">{selectedWorld.funFact}</p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {selectedWorld.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E9F9EE] text-[#1E6F4E] text-xs font-extrabold"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      {h}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
                   <a
                     href="#play"
                     onClick={() => setSelectedWorld(null)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#38B86D] text-white font-display font-semibold hover:brightness-105"
+                    className="min-h-[54px] flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px]"
                   >
-                    <Gamepad2 className="w-4 h-4" aria-hidden="true" />
-                    <span>Play World Games</span>
+                    <Gamepad2 className="w-5 h-5" aria-hidden="true" />
+                    <span>Play Game</span>
                   </a>
                   <a
                     href="#videos"
                     onClick={() => setSelectedWorld(null)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#E6F6FF] text-[#0E5A8A] font-display font-semibold hover:bg-[#CBEFFF]"
+                    className="min-h-[54px] flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E6F6FF] hover:bg-[#CBEFFF] text-[#0E5A8A] font-display font-semibold text-[18px]"
                   >
-                    <PlayCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>Watch Tiny Videos</span>
+                    <PlayCircle className="w-5 h-5" aria-hidden="true" />
+                    <span>Watch Now</span>
                   </a>
                 </div>
               </div>

@@ -125,7 +125,7 @@ export default function FoodChainBuilderGame({
             key={c.id}
             type="button"
             onClick={() => setChainIdx(idx)}
-            className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all ${
+            className={`min-h-[48px] px-5 py-2.5 rounded-full text-[16px] font-extrabold border-2 transition-all ${
               chainIdx === idx
                 ? 'bg-[#FF9A3C] text-[#1E3A34] border-[#1E3A34]'
                 : 'bg-[#FFF3E4] text-[#A85000] border-[#FFC88A]'

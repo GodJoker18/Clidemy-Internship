@@ -16,12 +16,12 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#1E3A34]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1E3A34] focus:text-white focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-3 focus:rounded-full focus:bg-[#1E3A34] focus:text-white focus:font-bold"
       >
         Skip to main content
       </a>
 
-      <Navbar ageStage={ageStage} onChangeAgeStage={setAgeStage} />
+      <Navbar />
 
       <main id="main-content" className="flex-1">
         <HeroSection ageStage={ageStage} onChangeAgeStage={setAgeStage} />

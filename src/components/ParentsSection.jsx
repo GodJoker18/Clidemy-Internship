@@ -19,94 +19,89 @@ export default function ParentsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#D2C2FF] text-[#4C2FA0] text-sm font-extrabold mb-3">
-            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-            For Parents &amp; Educators
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#D2C2FF] text-[#4C2FA0] text-[15px] font-extrabold mb-3">
+            <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+            <span>For Parents &amp; Educators</span>
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E3A34]">
+          <h2 className="font-display text-[30px] sm:text-[36px] font-bold text-[#1E3A34]">
             Learning That Makes Parents Smile Too!
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[#4A665F] font-semibold leading-relaxed">
-            Clidemy (The Climate Academy) turns complex climate and nature concepts into gentle,
-            hopeful, age-appropriate stories that spark lifelong curiosity without fear or jargon.
+          <p className="mt-3 text-[18px] sm:text-[20px] text-[#3E5B54] font-semibold leading-relaxed">
+            Clidemy (The Climate Academy) turns climate science and nature care into gentle,
+            hopeful stories for children aged 3–8.
           </p>
         </div>
 
-        {/* 4 Core Pillars */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        {/* 4 Structured Parent Pillars */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           <div className="bg-white rounded-3xl border-2 border-[#E5DCFF] p-6 shadow-card">
-            <div className="w-11 h-11 rounded-2xl bg-[#E9F9EE] text-[#1E6F4E] flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#E9F9EE] text-[#1E6F4E] flex items-center justify-center mb-4">
               <BookOpen className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-xl font-bold text-[#1E3A34] mb-2">
+            <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34] mb-2">
               What Children Learn
             </h3>
-            <p className="text-sm font-semibold text-[#4A665F] leading-relaxed">
-              Nature cycles, helpful microbes, clean solar power, electric mobility, recycling
-              basics, and everyday habits to care for living ecosystems.
+            <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
+              Nature cycles, helpful microbes, solar power, clean rides, recycling, and everyday care.
             </p>
           </div>
 
           <div className="bg-white rounded-3xl border-2 border-[#E5DCFF] p-6 shadow-card">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF9DE] text-[#A85000] flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFF9DE] text-[#8A4600] flex items-center justify-center mb-4">
               <Layers className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-xl font-bold text-[#1E3A34] mb-2">
+            <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34] mb-2">
               Age Suitability
             </h3>
-            <p className="text-sm font-semibold text-[#4A665F] leading-relaxed">
-              Designed for two stages: <strong>Ages 3–5</strong> (storytelling, narration, simple
-              tap activities) and <strong>Ages 6–8</strong> (short quizzes, matching &amp; science
-              clues).
+            <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
+              <strong>Ages 3–5</strong> get audio &amp; simple taps. <strong>Ages 6–8</strong> get
+              quizzes, puzzles &amp; sorting.
             </p>
           </div>
 
           <div className="bg-white rounded-3xl border-2 border-[#E5DCFF] p-6 shadow-card">
-            <div className="w-11 h-11 rounded-2xl bg-[#E6F6FF] text-[#0E5A8A] flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#E6F6FF] text-[#0E5A8A] flex items-center justify-center mb-4">
               <HeartHandshake className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-xl font-bold text-[#1E3A34] mb-2">
-              Educational Approach
+            <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34] mb-2">
+              Learning Approach
             </h3>
-            <p className="text-sm font-semibold text-[#4A665F] leading-relaxed">
-              Story-first, character-led discovery with Riya, Reema, and Dr. Root—building wonder
-              and positive agency rather than climate anxiety.
+            <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
+              Story-first discovery with Riya, Reema &amp; Dr. Root—sparking wonder without fear.
             </p>
           </div>
 
           <div className="bg-white rounded-3xl border-2 border-[#E5DCFF] p-6 shadow-card">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF0EC] text-[#B93822] flex items-center justify-center mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFF0EC] text-[#B93822] flex items-center justify-center mb-4">
               <Sparkles className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-xl font-bold text-[#1E3A34] mb-2">
+            <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34] mb-2">
               Learning Outcomes
             </h3>
-            <p className="text-sm font-semibold text-[#4A665F] leading-relaxed">
-              Early science vocabulary, observation skills, cause-and-effect thinking, and gentle
-              daily care for plants, energy, water, and waste.
+            <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
+              Early science vocabulary, observation skills, and positive daily habits at home.
             </p>
           </div>
         </div>
 
         {/* Programmes + FAQs Grid */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Available Programmes & Contact Card */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-[2rem] border-2 border-[#D2C2FF] p-6 shadow-card">
-              <h3 className="font-display text-2xl font-bold text-[#1E3A34] mb-4">
-                Available Programmes &amp; Worlds
+              <h3 className="font-display text-[24px] sm:text-[26px] font-bold text-[#1E3A34] mb-4">
+                Educational Programmes
               </h3>
               <ul className="space-y-3">
                 {LEARNING_WORLDS.map((w) => (
                   <li
                     key={w.id}
-                    className="flex items-start justify-between gap-3 p-3 rounded-2xl bg-[#FAF9FF] border border-[#ECE7FF]"
+                    className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF9FF] border border-[#ECE7FF]"
                   >
                     <div>
-                      <p className="font-display font-bold text-[#1E3A34] text-base">{w.title}</p>
-                      <p className="text-xs font-semibold text-[#4A665F]">{w.subtitle}</p>
+                      <p className="font-display font-bold text-[#1E3A34] text-[19px]">{w.title}</p>
+                      <p className="text-[15px] font-semibold text-[#4A665F]">{w.subtitle}</p>
                     </div>
-                    <span className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${w.badgeBg}`}>
+                    <span className={`px-3 py-1 rounded-full text-[14px] font-extrabold shrink-0 ${w.badgeBg}`}>
                       {w.id === 'ocean-adventure' ? 'Preview' : 'Active'}
                     </span>
                   </li>
@@ -115,38 +110,38 @@ export default function ParentsSection() {
             </div>
 
             <div className="bg-[#1E3A34] text-white rounded-[2rem] p-6 shadow-card">
-              <h3 className="font-display text-2xl font-bold mb-2">Questions or School Inquiries?</h3>
-              <p className="text-sm text-[#D6F5E0] font-semibold mb-4 leading-relaxed">
-                Reach out to the Clidemy team directly for parent questions, school outreach, or
-                educational collaborations.
+              <h3 className="font-display text-[24px] sm:text-[26px] font-bold mb-2">
+                Contact Clidemy
+              </h3>
+              <p className="text-[17px] text-[#D6F5E0] font-semibold mb-4 leading-relaxed">
+                Have questions for our team or want to bring Clidemy to your school?
               </p>
-              <div className="space-y-2.5 text-sm font-bold">
+              <div className="space-y-3 text-[18px] font-bold">
                 <a
                   href="mailto:ask@clidemy.com"
-                  className="flex items-center gap-2.5 text-[#FFE47A] hover:underline"
+                  className="min-h-[48px] flex items-center gap-3 text-[#FFE47A] hover:underline"
                 >
-                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>ask@clidemy.com</span>
                 </a>
                 <a
                   href="https://clidemy.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-[#AEE2FF] hover:underline"
+                  className="min-h-[48px] flex items-center gap-3 text-[#AEE2FF] hover:underline"
                 >
-                  <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Globe className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>clidemy.com</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* FAQ Accordion */}
           <div className="lg:col-span-7 bg-white rounded-[2rem] border-2 border-[#D2C2FF] p-6 sm:p-8 shadow-card">
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A34] mb-5">
+            <h3 className="font-display text-[24px] sm:text-[28px] font-bold text-[#1E3A34] mb-5">
               Frequently Asked Questions
             </h3>
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {PARENT_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -158,18 +153,18 @@ export default function ParentsSection() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-[#1E3A34] hover:bg-[#F3EEFF]/60 transition-colors"
+                      className="w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-[19px] sm:text-[21px] text-[#1E3A34] hover:bg-[#F3EEFF]/60 transition-colors"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
-                        className={`w-5 h-5 shrink-0 text-[#4C2FA0] transition-transform duration-200 ${
+                        className={`w-6 h-6 shrink-0 text-[#4C2FA0] transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-4 text-sm sm:text-base font-semibold text-[#4A665F] leading-relaxed">
+                      <div className="px-5 pb-5 text-[18px] font-semibold text-[#3E5B54] leading-relaxed">
                         {item.a}
                       </div>
                     )}

@@ -6,17 +6,38 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
     color: #1E3A34;
     background-color: #FFFDF7;
+  }
+
+  body {
+    font-size: 1.125rem; /* 18px base readability */
+    line-height: 1.65;
   }
 
   h1, h2, h3, h4 {
     font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif;
     letter-spacing: -0.01em;
+    line-height: 1.18;
   }
 
   section[id] {
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 6.75rem;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[54px] px-7 py-3.5 rounded-full font-display font-semibold text-lg sm:text-[19px] shadow-pill transition-all duration-200 hover:scale-[1.03] active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-full font-display font-semibold text-lg transition-all duration-200 hover:scale-[1.02] active:scale-95;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-full font-extrabold text-base transition-all duration-200 active:scale-95;
   }
 }
 
@@ -25,7 +46,7 @@
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px) rotate(1.5deg);
+    transform: translateY(-9px) rotate(1.2deg);
   }
 }
 
@@ -34,16 +55,16 @@
     transform: translateY(0px) translateX(0px);
   }
   50% {
-    transform: translateY(-7px) translateX(4px);
+    transform: translateY(-6px) translateX(4px);
   }
 }
 
 .animate-float {
-  animation: gentle-float 5.5s ease-in-out infinite;
+  animation: gentle-float 6s ease-in-out infinite;
 }
 
 .animate-float-slow {
-  animation: gentle-float-slow 7.5s ease-in-out infinite;
+  animation: gentle-float-slow 8s ease-in-out infinite;
 }
 
 .storybook-card {
@@ -51,11 +72,11 @@
   box-shadow: 0 14px 36px -10px rgba(30, 58, 52, 0.11), 0 4px 12px -4px rgba(30, 58, 52, 0.05);
 }
 
-/* Custom focus ring for keyboard accessibility */
+/* Strong visible focus indicator for keyboard navigation */
 :focus-visible {
-  outline: 3px solid #FF9A3C;
+  outline: 4px solid #FF9A3C;
   outline-offset: 3px;
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

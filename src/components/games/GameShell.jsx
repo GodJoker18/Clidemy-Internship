@@ -39,54 +39,54 @@ export default function GameShell({
     >
       <CelebrationBurst active={isCompleted} />
 
-      {/* Top Gameplay Control Bar */}
+      {/* Top Gameplay Action Bar (All >= 48–52px touch targets) */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b-2 border-[#F0F7F3]">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F7FCF9] hover:bg-[#E9F9EE] border-2 border-[#DCECE4] text-[#1E3A34] font-extrabold text-sm transition-colors"
+          className="min-h-[52px] inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#F7FCF9] hover:bg-[#E9F9EE] border-2 border-[#DCECE4] text-[#1E3A34] font-display font-semibold text-[18px] transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <ArrowLeft className="w-5 h-5" aria-hidden="true" />
           <span>Back to Games</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Difficulty Switcher inside Gameplay */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Age Difficulty Switcher */}
           <div
-            className="inline-flex items-center bg-[#FFF9DE] border border-[#FFE47A] rounded-full p-1"
+            className="inline-flex items-center bg-[#FFF9DE] border-2 border-[#FFE47A] rounded-full p-1"
             role="group"
             aria-label="Game difficulty level"
           >
             <button
               type="button"
               onClick={() => onChangeAgeStage('early')}
-              className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all ${
+              className={`min-h-[44px] px-4 py-1.5 rounded-full text-[15px] font-extrabold transition-all ${
                 ageStage === 'early'
                   ? 'bg-[#FFC93C] text-[#1E3A34] shadow-sm'
                   : 'text-[#4A665F] hover:text-[#1E3A34]'
               }`}
             >
-              Little Explorers (3–5)
+              Ages 3–5
             </button>
             <button
               type="button"
               onClick={() => onChangeAgeStage('primary')}
-              className={`px-3 py-1 rounded-full text-xs font-extrabold transition-all ${
+              className={`min-h-[44px] px-4 py-1.5 rounded-full text-[15px] font-extrabold transition-all ${
                 ageStage === 'primary'
                   ? 'bg-[#38B86D] text-white shadow-sm'
                   : 'text-[#4A665F] hover:text-[#1E3A34]'
               }`}
             >
-              Big Explorers (6–8)
+              Ages 6–8
             </button>
           </div>
 
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF3E4] hover:bg-[#FFE3BE] border border-[#FFC88A] text-[#A85000] text-sm font-extrabold transition-colors"
+            className="min-h-[52px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFF3E4] hover:bg-[#FFE3BE] border-2 border-[#FFC88A] text-[#A85000] text-[17px] font-display font-semibold transition-colors"
           >
-            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <RotateCcw className="w-5 h-5" aria-hidden="true" />
             <span>Restart</span>
           </button>
 
@@ -94,47 +94,46 @@ export default function GameShell({
             <button
               type="button"
               onClick={onSurpriseMe}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F3EEFF] hover:bg-[#E5DCFF] border border-[#D2C2FF] text-[#4C2FA0] text-sm font-extrabold transition-colors"
+              className="min-h-[52px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F3EEFF] hover:bg-[#E5DCFF] border-2 border-[#D2C2FF] text-[#4C2FA0] text-[17px] font-display font-semibold transition-colors"
             >
-              <Dices className="w-4 h-4" aria-hidden="true" />
+              <Dices className="w-5 h-5" aria-hidden="true" />
               <span>Surprise Me</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Game Header + Progress Bar */}
-      <div className="py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
+      {/* Game Header + Visible Progress Indicator */}
+      <div className="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex items-start gap-4">
           <div
-            className={`w-14 h-14 rounded-2xl ${game.cardBg} border-2 ${game.cardBorder} flex items-center justify-center text-3xl shrink-0 shadow-sm`}
+            className={`w-16 h-16 rounded-2xl ${game.cardBg} border-2 ${game.cardBorder} flex items-center justify-center text-4xl shrink-0 shadow-sm`}
             aria-hidden="true"
           >
             {game.emoji}
           </div>
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A34]">
+            <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+              <h3 className="font-display text-[26px] sm:text-[30px] font-bold text-[#1E3A34]">
                 {game.title}
               </h3>
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${game.badgeBg}`}>
+              <span className={`px-3 py-1 rounded-full text-[14px] font-extrabold ${game.badgeBg}`}>
                 {game.category}
               </span>
             </div>
-            <p className="text-sm sm:text-base font-bold text-[#4A665F]">{instructions}</p>
+            <p className="text-[18px] font-bold text-[#3E5B54]">{instructions}</p>
           </div>
         </div>
 
-        {/* Progress & Score Pill */}
-        <div className="bg-[#F7FCF9] border-2 border-[#DCECE4] rounded-2xl p-3.5 min-w-[230px]">
-          <div className="flex items-center justify-between gap-3 text-xs font-extrabold text-[#1E3A34] mb-1.5">
-            <span className="inline-flex items-center gap-1">
-              <Star className="w-3.5 h-3.5 text-[#FF9A3C] fill-current" aria-hidden="true" />
+        <div className="bg-[#F7FCF9] border-2 border-[#DCECE4] rounded-2xl p-4 min-w-[260px]">
+          <div className="flex items-center justify-between gap-3 text-[15px] font-extrabold text-[#1E3A34] mb-2">
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="w-4 h-4 text-[#FF9A3C] fill-current" aria-hidden="true" />
               {progressLabel || `${progressCurrent}/${progressTotal} done`}
             </span>
             {scoreLabel && <span className="text-[#1E6F4E]">{scoreLabel}</span>}
           </div>
-          <div className="w-full h-3 rounded-full bg-[#E2EFE8] overflow-hidden">
+          <div className="w-full h-3.5 rounded-full bg-[#E2EFE8] overflow-hidden">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-[#38B86D] to-[#59C3F7]"
               initial={{ width: 0 }}
@@ -145,57 +144,57 @@ export default function GameShell({
         </div>
       </div>
 
-      {/* Main Playable Canvas */}
+      {/* Large Playable Game Area */}
       <div className="mt-2">{children}</div>
 
-      {/* Live Visual Feedback Banner */}
+      {/* Visual Feedback Banner */}
       {feedback && !isCompleted && (
         <motion.div
           key={feedback}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`mt-5 rounded-2xl border-2 px-4 py-3 flex items-center gap-2.5 text-sm sm:text-base font-extrabold ${feedbackStyle}`}
+          className={`mt-6 rounded-2xl border-2 px-5 py-4 flex items-center gap-3 text-[18px] font-extrabold ${feedbackStyle}`}
         >
-          <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <Sparkles className="w-6 h-6 shrink-0" aria-hidden="true" />
           <span>{feedback}</span>
         </motion.div>
       )}
 
-      {/* Completion Celebration Banner */}
+      {/* Big Friendly Completion Banner */}
       {isCompleted && (
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="mt-6 rounded-3xl bg-gradient-to-r from-[#E9F9EE] via-[#FFF9DE] to-[#E6F6FF] border-2 border-[#38B86D] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-card"
+          className="mt-6 rounded-3xl bg-gradient-to-r from-[#E9F9EE] via-[#FFF9DE] to-[#E6F6FF] border-2 border-[#38B86D] p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-card"
         >
-          <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="w-14 h-14 rounded-2xl bg-[#FFC93C] text-[#1E3A34] flex items-center justify-center shadow-sm shrink-0">
-              <Award className="w-8 h-8" aria-hidden="true" />
+          <div className="flex items-center gap-4 text-center sm:text-left">
+            <div className="w-16 h-16 rounded-2xl bg-[#FFC93C] text-[#1E3A34] flex items-center justify-center shadow-sm shrink-0">
+              <Award className="w-9 h-9" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-display text-xl sm:text-2xl font-bold text-[#1E3A34]">
+              <p className="font-display text-[22px] sm:text-[26px] font-bold text-[#1E3A34]">
                 {completionMessage || "Amazing! You're a Nature Superstar!"}
               </p>
-              <p className="text-sm font-bold text-[#3E5B54] mt-0.5">
-                You earned a shiny Clidemy Explorer Star! Ready for another round?
+              <p className="text-[17px] font-bold text-[#3E5B54] mt-0.5">
+                You earned a Clidemy Explorer Star!
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <button
               type="button"
               onClick={onRestart}
-              className="px-5 py-3 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-base shadow-pill transition-transform hover:scale-105"
+              className="min-h-[54px] px-7 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px] shadow-pill transition-transform hover:scale-105"
             >
               Play Again
             </button>
             <button
               type="button"
               onClick={onBack}
-              className="px-5 py-3 rounded-full bg-white hover:bg-[#F3EEFF] text-[#1E3A34] border-2 border-[#DCECE4] font-display font-semibold text-base transition-colors"
+              className="min-h-[54px] px-7 py-3.5 rounded-full bg-white hover:bg-[#F3EEFF] text-[#1E3A34] border-2 border-[#DCECE4] font-display font-semibold text-[18px] transition-colors"
             >
-              All Games
+              Back to Games
             </button>
           </div>
         </motion.div>

@@ -162,7 +162,7 @@ export default function OceanCleanupGame({
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
               style={{ left: `${item.x}%`, top: `${item.y}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 px-3 py-2 rounded-2xl border-2 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold shadow-md transition-all ${
+              className={`min-h-[48px] absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-2.5 rounded-2xl border-2 flex items-center gap-2 text-[15px] font-extrabold shadow-md transition-all ${
                 isSelected
                   ? 'bg-[#FFF9DE] border-[#FF9A3C] text-[#1E3A34] scale-110 z-10'
                   : 'bg-white/95 border-white text-[#1E3A34] hover:scale-105'

@@ -18,6 +18,7 @@ import {
   Play,
   Trophy,
   CheckCircle2,
+  Grid,
 } from 'lucide-react';
 import { GAMES_CATALOG, GAME_CATEGORIES } from '../data/gamesCatalog';
 import { pickSurpriseGameId } from '../utils/gameUtils';
@@ -66,15 +67,22 @@ const GAME_COMPONENTS = {
 
 export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
   const [selectedCategory, setSelectedCategory] = useState('All Games');
+  const [showAllGames, setShowAllGames] = useState(false);
   const [activeGameId, setActiveGameId] = useState(null);
   const [lastSurpriseId, setLastSurpriseId] = useState(null);
   const [completedGameIds, setCompletedGameIds] = useState([]);
   const sectionTopRef = useRef(null);
 
-  const visibleGames =
+  const filteredGames =
     selectedCategory === 'All Games'
       ? GAMES_CATALOG
       : GAMES_CATALOG.filter((g) => g.category === selectedCategory);
+
+  // Show 4 featured games initially when viewing All Games unless expanded
+  const visibleGames =
+    selectedCategory === 'All Games' && !showAllGames
+      ? filteredGames.slice(0, 4)
+      : filteredGames;
 
   const activeGame = GAMES_CATALOG.find((g) => g.id === activeGameId) || null;
   const ActiveGameComponent = activeGame ? GAME_COMPONENTS[activeGame.id] : null;
@@ -103,83 +111,76 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
     <section
       id="play"
       ref={sectionTopRef}
-      className="py-16 sm:py-24 bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EC]/60 to-[#FFFDF7]"
+      className="py-16 sm:py-24 bg-[#FFFDF7]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF9DE] border border-[#FFE47A] text-[#A85000] text-sm font-extrabold mb-3">
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
-            12 Interactive Climate &amp; Nature Games
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFF9DE] border border-[#FFE47A] text-[#8A4600] text-[15px] font-extrabold mb-3">
+            <Sparkles className="w-5 h-5" aria-hidden="true" />
+            <span>Play &amp; Learn</span>
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E3A34]">
+          <h2 className="font-display text-[30px] sm:text-[36px] font-bold text-[#1E3A34]">
             Let&apos;s Play &amp; Learn!
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[#4A665F] font-semibold">
-            Welcome to Clidemy’s playful mini game universe! Pick a game below or spin{' '}
-            <strong className="text-[#4C2FA0]">Surprise Me</strong> for an instant eco-adventure.
+          <p className="mt-3 text-[18px] sm:text-[20px] text-[#3E5B54] font-semibold">
+            Pick a colorful game below or tap <strong>Surprise Me</strong> to jump right in!
           </p>
         </div>
 
-        {/* Top Control Hub: Surprise Me, Age Difficulty Toggle, & Games Played Counter */}
-        <div className="bg-white border-2 border-[#E2F3EA] rounded-[2rem] p-4 sm:p-5 shadow-card mb-8 flex flex-col lg:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+        {/* Clean Control Hub: Big Surprise Me + Completed Stars + Difficulty Toggle */}
+        <div className="bg-[#FFF9DE]/60 border-2 border-[#FFE47A] rounded-[2rem] p-4 sm:p-5 shadow-card mb-8 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <motion.button
               type="button"
-              whileHover={{ scale: 1.04 }}
+              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
               onClick={handleSurpriseMe}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#9676F6] via-[#FF7E67] to-[#FFC93C] text-white font-display font-bold text-base sm:text-lg shadow-md hover:brightness-105 transition-all"
+              className="min-h-[56px] inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9676F6] hover:bg-[#825EEB] text-white font-display font-semibold text-[19px] shadow-md transition-all"
             >
-              <Dices className="w-5 h-5" aria-hidden="true" />
+              <Dices className="w-6 h-6" aria-hidden="true" />
               <span>🎲 Surprise Me!</span>
             </motion.button>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#E9F9EE] border border-[#9CE5B4] text-[#1E6F4E] text-sm font-extrabold">
-              <Trophy className="w-4 h-4 text-[#FF9A3C]" aria-hidden="true" />
+            <div className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-[#9CE5B4] text-[#1E6F4E] text-[16px] font-extrabold">
+              <Trophy className="w-5 h-5 text-[#FF9A3C]" aria-hidden="true" />
               <span>
-                {completedGameIds.length} / {GAMES_CATALOG.length} Games Completed
+                {completedGameIds.length} / {GAMES_CATALOG.length} Played
               </span>
             </div>
           </div>
 
-          {/* Age Difficulty Switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#4A665F]">
-              Difficulty:
-            </span>
-            <div
-              className="inline-flex items-center bg-[#FFF9DE] border border-[#FFE47A] rounded-full p-1"
-              role="group"
-              aria-label="Choose game difficulty"
+          <div
+            className="inline-flex flex-wrap items-center justify-center bg-white border-2 border-[#DCECE4] rounded-full p-1.5 gap-1"
+            role="group"
+            aria-label="Choose game difficulty"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeAgeStage && onChangeAgeStage('early')}
+              className={`min-h-[46px] px-4 py-2 rounded-full text-[15px] sm:text-[16px] font-extrabold transition-all ${
+                ageStage === 'early'
+                  ? 'bg-[#FFC93C] text-[#1E3A34] shadow-sm'
+                  : 'text-[#4A665F] hover:text-[#1E3A34]'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => onChangeAgeStage && onChangeAgeStage('early')}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all ${
-                  ageStage === 'early'
-                    ? 'bg-[#FFC93C] text-[#1E3A34] shadow-sm'
-                    : 'text-[#4A665F] hover:text-[#1E3A34]'
-                }`}
-              >
-                Little Explorers (3–5)
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeAgeStage && onChangeAgeStage('primary')}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all ${
-                  ageStage === 'primary'
-                    ? 'bg-[#38B86D] text-white shadow-sm'
-                    : 'text-[#4A665F] hover:text-[#1E3A34]'
-                }`}
-              >
-                Big Explorers (6–8)
-              </button>
-            </div>
+              Little Explorers (3–5)
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeAgeStage && onChangeAgeStage('primary')}
+              className={`min-h-[46px] px-4 py-2 rounded-full text-[15px] sm:text-[16px] font-extrabold transition-all ${
+                ageStage === 'primary'
+                  ? 'bg-[#38B86D] text-white shadow-sm'
+                  : 'text-[#4A665F] hover:text-[#1E3A34]'
+              }`}
+            >
+              Big Explorers (6–8)
+            </button>
           </div>
         </div>
 
-        {/* Active Game Stage OR 12-Game Library Grid */}
+        {/* Active Playable Game OR Clean Game Library */}
         {activeGame && ActiveGameComponent ? (
           <ActiveGameComponent
             key={`${activeGame.id}-${ageStage}`}
@@ -192,7 +193,7 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
           />
         ) : (
           <div>
-            {/* Category Filter Pills */}
+            {/* Simple Category Filter Pills (>= 48px touch targets) */}
             <div
               className="flex flex-wrap items-center justify-center gap-2.5 mb-8"
               role="group"
@@ -204,8 +205,11 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                   <button
                     key={category}
                     type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-full text-sm font-extrabold border-2 transition-all ${
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      if (category !== 'All Games') setShowAllGames(true);
+                    }}
+                    className={`min-h-[48px] px-5 py-2.5 rounded-full text-[16px] font-extrabold border-2 transition-all ${
                       isSelected
                         ? 'bg-[#1E3A34] text-white border-[#1E3A34] shadow-sm'
                         : 'bg-white text-[#1E3A34] border-[#DCECE4] hover:bg-[#E9F9EE]'
@@ -217,8 +221,8 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
               })}
             </div>
 
-            {/* Responsive 12-Game Library Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {/* Game Cards Grid (Shows 4 games initially + See All 12 Games CTA) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {visibleGames.map((game, idx) => {
                 const Icon = ICON_MAP[game.iconName] || Sparkles;
                 const isDone = completedGameIds.includes(game.id);
@@ -226,15 +230,14 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                 return (
                   <motion.article
                     key={game.id}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+                    transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.2) }}
                     whileHover={{ y: -5 }}
-                    className={`${game.cardBg} border-2 ${game.cardBorder} rounded-[2rem] p-5 shadow-card flex flex-col justify-between transition-shadow`}
+                    className={`${game.cardBg} border-2 ${game.cardBorder} rounded-[2rem] p-5 sm:p-6 shadow-card flex flex-col justify-between transition-shadow`}
                   >
                     <div>
-                      {/* Top Illustration & Badges */}
                       <div className="flex items-start justify-between gap-2 mb-4">
                         <div className="relative w-16 h-16 rounded-2xl bg-white border-2 border-white shadow-sm flex items-center justify-center text-4xl">
                           <span aria-hidden="true">{game.emoji}</span>
@@ -243,18 +246,13 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                           </span>
                         </div>
 
-                        <div className="flex flex-col items-end gap-1.5">
-                          <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${game.badgeBg}`}>
-                            {game.category}
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-white/90 text-[11px] font-extrabold text-[#4A665F]">
-                            {game.ageLabel}
-                          </span>
-                        </div>
+                        <span className={`px-3 py-1 rounded-full text-[14px] font-extrabold ${game.badgeBg}`}>
+                          {game.category}
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-1.5 mb-1.5">
-                        <h3 className="font-display text-xl font-bold text-[#1E3A34] leading-snug">
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34] leading-snug">
                           {game.title}
                         </h3>
                         {isDone && (
@@ -265,7 +263,7 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                         )}
                       </div>
 
-                      <p className="text-sm font-semibold text-[#3E5B54] leading-relaxed mb-5">
+                      <p className="text-[18px] font-semibold text-[#3E5B54] leading-relaxed mb-6">
                         {game.shortDesc}
                       </p>
                     </div>
@@ -273,15 +271,33 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                     <button
                       type="button"
                       onClick={() => launchGame(game.id)}
-                      className={`w-full py-3 px-4 rounded-full font-display font-semibold text-base inline-flex items-center justify-center gap-2 shadow-sm transition-transform hover:scale-[1.02] active:scale-95 ${game.buttonBg}`}
+                      className={`w-full min-h-[54px] py-3.5 px-5 rounded-full font-display font-semibold text-[18px] inline-flex items-center justify-center gap-2 shadow-sm transition-transform hover:scale-[1.02] active:scale-95 ${game.buttonBg}`}
                     >
-                      <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                      <span>Play Now</span>
+                      <Play className="w-5 h-5 fill-current" aria-hidden="true" />
+                      <span>Play Game</span>
                     </button>
                   </motion.article>
                 );
               })}
             </div>
+
+            {/* Prominent "See All Games" Toggle */}
+            {selectedCategory === 'All Games' && (
+              <div className="mt-10 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllGames((prev) => !prev)}
+                  className="min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-[19px] sm:text-[20px] shadow-pill-orange hover:scale-[1.03] active:scale-95 transition-all"
+                >
+                  <Grid className="w-6 h-6" aria-hidden="true" />
+                  <span>
+                    {showAllGames
+                      ? 'Show Fewer Games'
+                      : `See All ${GAMES_CATALOG.length} Games`}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

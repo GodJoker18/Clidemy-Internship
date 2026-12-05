@@ -111,7 +111,7 @@ export default function NatureQuizGame({
           <button
             type="button"
             onClick={() => setShowHint((h) => !h)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF9DE] border border-[#FFE47A] text-[#8A4600] text-xs font-extrabold"
+            className="min-h-[48px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFF9DE] border border-[#FFE47A] text-[#8A4600] text-[15px] font-extrabold"
           >
             <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{showHint ? 'Hide Hint' : 'Need a Hint?'}</span>
@@ -156,7 +156,7 @@ export default function NatureQuizGame({
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-base shadow-pill transition-transform hover:scale-105"
+              className="min-h-[54px] inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px] shadow-pill transition-transform hover:scale-105"
             >
               <span>{step + 1 === questions.length ? 'Finish Quiz' : 'Next Question'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

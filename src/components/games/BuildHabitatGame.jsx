@@ -139,7 +139,7 @@ export default function BuildHabitatGame({
             key={hab.id}
             type="button"
             onClick={() => setHabitatKey(hab.id)}
-            className={`px-4 py-2 rounded-full text-sm font-extrabold border-2 inline-flex items-center gap-1.5 transition-all ${
+            className={`min-h-[48px] px-5 py-2.5 rounded-full text-[16px] font-extrabold border-2 inline-flex items-center gap-2 transition-all ${
               habitatKey === hab.id
                 ? 'bg-[#38B86D] text-white border-[#38B86D] shadow-sm'
                 : 'bg-white text-[#1E3A34] border-[#DCECE4] hover:bg-[#E9F9EE]'
