@@ -179,7 +179,7 @@ export default function ParentsSection() {
         {/* Children's Privacy Promise */}
         <div
           id="privacy"
-          className="mt-8 bg-white rounded-[2rem] border-2 border-[#9CE5B4] p-6 sm:p-8 shadow-card"
+          className="scroll-mt-28 mt-8 bg-white rounded-[2rem] border-2 border-[#9CE5B4] p-6 sm:p-8 shadow-card"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-4xl">
