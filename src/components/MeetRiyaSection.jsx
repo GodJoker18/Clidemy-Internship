@@ -78,8 +78,10 @@ export default function MeetRiyaSection({ ageStage }) {
             <div className="bg-[#FFF9DE] border-2 border-[#FFE47A] rounded-[2.5rem] p-5 sm:p-6 shadow-storybook">
               <div className="rounded-3xl overflow-hidden bg-white border-2 border-white shadow-sm mb-5">
                 <img
-                  src="/images/riya-buddy.jpg"
+                  src="/images/riya-buddy.webp"
                   alt="Riya waving warmly with her yellow explorer cap, green vest, and magnifying glass"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover aspect-square"
                 />
               </div>

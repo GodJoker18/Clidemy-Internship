@@ -66,6 +66,8 @@ export default function LearningWorldsSection({ ageStage }) {
                     <img
                       src={world.image}
                       alt={`${world.title} – ${world.subtitle}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-60 sm:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

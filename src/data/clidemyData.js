@@ -64,7 +64,7 @@ export const LEARNING_WORLDS = [
     tag: 'Clidemy Original World',
     description:
       'Step under shady mushrooms with Riya and Dr. Root to meet tiny friendly microbes that recycle fallen leaves, clean water, and nourish the forest soil.',
-    image: '/images/world-microbes.jpg',
+    image: '/images/world-microbes.webp',
     bgGradient: 'from-[#E9F9EE] via-[#F2FBF5] to-[#FFF9DE]',
     accentBg: 'bg-[#38B86D]',
     accentText: 'text-[#1E6F4E]',
@@ -82,7 +82,7 @@ export const LEARNING_WORLDS = [
     tag: 'Clidemy Original World',
     description:
       'Visit a bright, bustling town with Riya and Reema where cheerful rooftops catch golden sunbeams and turn daylight into clean energy for homes and parks.',
-    image: '/images/world-solar.jpg',
+    image: '/images/world-solar.webp',
     bgGradient: 'from-[#FFF9DE] via-[#FFFDF0] to-[#E6F6FF]',
     accentBg: 'bg-[#FF9A3C]',
     accentText: 'text-[#A85000]',
@@ -100,7 +100,7 @@ export const LEARNING_WORLDS = [
     tag: 'Clidemy Original World',
     description:
       'Zoom gently down leafy avenues filled with smiling electric cars, quiet green school buses, and clean charging stations that keep our skies blue.',
-    image: '/images/world-ev.jpg',
+    image: '/images/world-ev.webp',
     bgGradient: 'from-[#E6F6FF] via-[#F1FAFF] to-[#E9F9EE]',
     accentBg: 'bg-[#59C3F7]',
     accentText: 'text-[#0E5A8A]',
@@ -118,7 +118,7 @@ export const LEARNING_WORLDS = [
     tag: 'Proposed New World Preview',
     description:
       'Dive into sparkling turquoise waters to meet singing whales, gentle sea turtles, and bright coral reefs—and learn how keeping beaches clean protects ocean pals.',
-    image: '/images/world-ocean.jpg',
+    image: '/images/world-ocean.webp',
     bgGradient: 'from-[#E6F6FF] via-[#ECF8FF] to-[#F3EEFF]',
     accentBg: 'bg-[#9676F6]',
     accentText: 'text-[#4C2FA0]',
@@ -144,7 +144,7 @@ export const CLIDEMY_VIDEOS = [
     captionSummary:
       'Transcript preview: Riya shrinks down with a magic magnifying lens and meets friendly microbes who show how they turn leftover nature bits into fresh food for plants.',
     themeBg: 'from-[#9CE5B4] to-[#59C3F7]',
-    thumbnail: '/images/world-microbes.jpg',
+    thumbnail: '/images/world-microbes.webp',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=CliDemy+Meet+the+Microbe+Cleanup+Crew',
   },
   {
@@ -159,7 +159,7 @@ export const CLIDEMY_VIDEOS = [
     captionSummary:
       'Transcript preview: A gentle bedtime-style story showing how rain, fungi, and tiny soil helpers turn crunchy pine needles into soft blankets for baby trees.',
     themeBg: 'from-[#FFE47A] to-[#9CE5B4]',
-    thumbnail: '/images/world-microbes.jpg',
+    thumbnail: '/images/world-microbes.webp',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=CliDemy+What+Happens+to+Fallen+Pine+Needles',
   },
   {
@@ -174,7 +174,7 @@ export const CLIDEMY_VIDEOS = [
     captionSummary:
       'Transcript preview: Reema points to gleaming rooftop panels and explains in simple steps how light becomes electricity—clean, quiet, and powered by our friendly sun.',
     themeBg: 'from-[#FFC93C] to-[#FF9A3C]',
-    thumbnail: '/images/world-solar.jpg',
+    thumbnail: '/images/world-solar.webp',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=CliDemy+Welcome+to+the+World+of+Solar+Power+Reema+Riya',
   },
   {
@@ -189,7 +189,7 @@ export const CLIDEMY_VIDEOS = [
     captionSummary:
       'Transcript preview: Visual animations compare a fuel engine with an electric battery pack, showing why electric buses and cars mean cleaner air for busy streets.',
     themeBg: 'from-[#59C3F7] to-[#9676F6]',
-    thumbnail: '/images/world-ev.jpg',
+    thumbnail: '/images/world-ev.webp',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=CliDemy+Will+the+whole+world+run+on+Electric+Cars',
   },
   {
@@ -204,7 +204,7 @@ export const CLIDEMY_VIDEOS = [
     captionSummary:
       'Transcript preview: Illustrated microscopic helpers team up in bubbly water tanks to break down waste naturally—like tiny sponges with superpowers!',
     themeBg: 'from-[#D2C2FF] to-[#59C3F7]',
-    thumbnail: '/images/world-ocean.jpg',
+    thumbnail: '/images/world-ocean.webp',
     youtubeSearchUrl: 'https://www.youtube.com/results?search_query=CliDemy+How+Do+Microbes+Help+Clean+Industrial+Wastewater',
   },
 ];

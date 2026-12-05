@@ -103,8 +103,10 @@ export default function HeroSection({ ageStage, onChangeAgeStage }) {
                 className="rounded-[2.5rem] overflow-hidden border-4 border-white shadow-storybook bg-[#E6F6FF]"
               >
                 <img
-                  src="/images/hero-earth-riya.jpg"
+                  src="/images/hero-earth-riya.webp"
                   alt="Riya smiling beside a colourful animated green Earth filled with trees, flowers, butterflies, and friendly animals"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-auto object-cover aspect-[4/3]"
                 />
               </motion.div>

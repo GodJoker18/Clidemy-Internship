@@ -10,8 +10,10 @@ export default function Footer() {
         {/* Unobstructed Illustrated Nature Landscape + Go Home CTA */}
         <div className="rounded-[2.5rem] overflow-hidden border-4 border-white shadow-storybook mb-10 bg-[#1E3A34]">
           <img
-            src="/images/footer-landscape.jpg"
+            src="/images/footer-landscape.webp"
             alt="Riya waving goodbye in a sunny wildflower meadow with friendly woodland animals"
+            loading="lazy"
+            decoding="async"
             className="w-full h-56 sm:h-72 lg:h-80 object-cover object-center"
           />
           <div className="bg-[#1E3A34] px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

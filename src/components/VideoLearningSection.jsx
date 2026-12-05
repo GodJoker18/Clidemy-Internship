@@ -195,6 +195,8 @@ export default function VideoLearningSection() {
                   <img
                     src={video.thumbnail}
                     alt={`${video.title} video thumbnail`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-[#1E3A34]/15 group-hover:bg-[#1E3A34]/10 transition-colors" />
