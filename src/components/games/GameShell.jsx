@@ -73,7 +73,7 @@ export default function GameShell({
               onClick={() => onChangeAgeStage('primary')}
               className={`min-h-[44px] px-4 py-1.5 rounded-full text-[15px] font-extrabold transition-all ${
                 ageStage === 'primary'
-                  ? 'bg-[#38B86D] text-white shadow-sm'
+                  ? 'bg-[#1E6F4E] text-white shadow-sm'
                   : 'text-[#4A665F] hover:text-[#1E3A34]'
               }`}
             >
@@ -185,7 +185,7 @@ export default function GameShell({
             <button
               type="button"
               onClick={onRestart}
-              className="min-h-[54px] px-7 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px] shadow-pill transition-transform hover:scale-105"
+              className="min-h-[54px] px-7 py-3.5 rounded-full bg-[#1E6F4E] hover:bg-[#17573D] text-white font-display font-semibold text-[18px] shadow-pill transition-transform hover:scale-105"
             >
               Play Again
             </button>

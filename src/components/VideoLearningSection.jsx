@@ -162,7 +162,7 @@ export default function VideoLearningSection() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-h-[48px] px-5 py-2.5 rounded-full text-[16px] font-extrabold border-2 transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#9676F6] text-white border-[#9676F6] shadow-sm'
+                    ? 'bg-[#5E3DC9] text-white border-[#5E3DC9] shadow-sm'
                     : 'bg-white text-[#1E3A34] border-[#D2C2FF] hover:bg-[#F3EEFF]'
                 }`}
               >
@@ -229,7 +229,7 @@ export default function VideoLearningSection() {
               <button
                 type="button"
                 onClick={() => openVideoPlayer(video)}
-                className="w-full min-h-[54px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#9676F6] hover:bg-[#825EEB] text-white font-display font-semibold text-[18px] sm:text-[19px] shadow-sm transition-transform hover:scale-[1.02] active:scale-95"
+                className="w-full min-h-[54px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#5E3DC9] hover:bg-[#4C2FA0] text-white font-display font-semibold text-[18px] sm:text-[19px] shadow-sm transition-transform hover:scale-[1.02] active:scale-95"
               >
                 <Play className="w-5 h-5 fill-current" aria-hidden="true" />
                 <span>Watch Now</span>
@@ -336,7 +336,7 @@ export default function VideoLearningSection() {
                     <button
                       type="button"
                       onClick={togglePlayPause}
-                      className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px]"
+                      className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E6F4E] hover:bg-[#17573D] text-white font-display font-semibold text-[18px]"
                     >
                       {isPlaying ? (
                         <>
@@ -408,7 +408,7 @@ export default function VideoLearningSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Watch ${activeVideo.title} on YouTube (opens external website)`}
-                    className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-[17px]"
+                    className="min-h-[50px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C43E27] hover:bg-[#A9321E] text-white font-display font-semibold text-[17px]"
                   >
                     <span>Watch on YouTube (External)</span>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />

@@ -99,7 +99,7 @@ export default function ParentsSection() {
                     className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF9FF] border border-[#ECE7FF]"
                   >
                     <div>
-                      <p className="font-display font-bold text-[#1E3A34] text-[19px]">{w.title}</p>
+                      <h4 className="font-display font-bold text-[#1E3A34] text-[19px]">{w.title}</h4>
                       <p className="text-[15px] font-semibold text-[#4A665F]">{w.subtitle}</p>
                     </div>
                     <span className={`px-3 py-1 rounded-full text-[14px] font-extrabold shrink-0 ${w.badgeBg}`}>

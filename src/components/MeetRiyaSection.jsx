@@ -158,7 +158,7 @@ export default function MeetRiyaSection({ ageStage }) {
               </div>
               <a
                 href="#worlds"
-                className="w-full sm:w-auto min-h-[56px] shrink-0 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[19px] shadow-pill hover:scale-[1.03] active:scale-95 transition-all"
+                className="w-full sm:w-auto min-h-[56px] shrink-0 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1E6F4E] hover:bg-[#17573D] text-white font-display font-semibold text-[19px] shadow-pill hover:scale-[1.03] active:scale-95 transition-all"
               >
                 <Compass className="w-5 h-5" aria-hidden="true" />
                 <span>Start Exploring</span>

@@ -54,9 +54,9 @@ export default function MissionsSection() {
               <Award className="w-8 h-8" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34]">
+              <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#1E3A34]">
                 Your Badge Shelf: {completed.length} / {EARTH_MISSIONS.length} Earned
-              </p>
+              </h3>
               <p className="text-[16px] font-bold text-[#4A665F]">
                 {completed.length === EARTH_MISSIONS.length
                   ? 'Amazing! You unlocked every Little Earth Hero badge today!'
@@ -73,8 +73,8 @@ export default function MissionsSection() {
                   key={m.id}
                   className={`px-3.5 py-1.5 rounded-full text-[14px] font-extrabold border transition-all ${
                     earned
-                      ? 'bg-[#38B86D] text-white border-[#38B86D] shadow-sm'
-                      : 'bg-[#F7FCF9] text-[#5F7A72] border-[#DCECE4]'
+                      ? 'bg-[#1E6F4E] text-white border-[#1E6F4E] shadow-sm'
+                      : 'bg-[#F7FCF9] text-[#3E5B54] border-[#DCECE4]'
                   }`}
                 >
                   {earned ? `⭐ ${m.badgeName}` : m.badgeName}
@@ -127,8 +127,8 @@ export default function MissionsSection() {
                   onClick={() => toggleMission(mission.id)}
                   className={`w-full min-h-[54px] py-3.5 px-4 rounded-full font-display font-semibold text-[18px] inline-flex items-center justify-center gap-2 transition-all ${
                     isDone
-                      ? 'bg-[#38B86D] text-white shadow-pill'
-                      : 'bg-white text-[#1E3A34] border-2 border-[#DCECE4] hover:border-[#38B86D] hover:bg-[#E9F9EE]'
+                      ? 'bg-[#1E6F4E] text-white shadow-pill'
+                      : 'bg-white text-[#1E3A34] border-2 border-[#DCECE4] hover:border-[#1E6F4E] hover:bg-[#E9F9EE]'
                   }`}
                 >
                   <CheckCircle2 className="w-5 h-5" aria-hidden="true" />

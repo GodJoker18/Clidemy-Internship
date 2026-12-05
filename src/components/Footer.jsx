@@ -18,9 +18,9 @@ export default function Footer() {
           />
           <div className="bg-[#1E3A34] px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-white">
-              <p className="font-display text-[24px] sm:text-[28px] font-bold">
+              <h2 className="font-display text-[24px] sm:text-[28px] font-bold">
                 See You on the Next Adventure!
-              </p>
+              </h2>
               <p className="text-[18px] font-semibold text-[#D6F5E0] mt-1">
                 Keep exploring nature every day with Riya &amp; friends!
               </p>

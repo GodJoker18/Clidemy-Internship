@@ -76,7 +76,7 @@ export default function Navbar() {
                         ? 'bg-[#4C2FA0] text-white shadow-sm'
                         : 'bg-[#F3EEFF] text-[#4C2FA0] hover:bg-[#E5DCFF] border-2 border-[#D2C2FF]'
                       : isActive
-                      ? 'bg-[#38B86D] text-white shadow-sm'
+                      ? 'bg-[#1E6F4E] text-white shadow-sm'
                       : 'text-[#1E3A34] hover:bg-[#E9F9EE] hover:text-[#1E6F4E]'
                   }`}
                 >
@@ -92,7 +92,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center">
           <a
             href="#worlds"
-            className="min-h-[50px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-lg shadow-pill-orange hover:scale-[1.03] active:scale-95 transition-all"
+            className="min-h-[50px] inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C43E27] hover:bg-[#A9321E] text-white font-display font-semibold text-lg shadow-pill-orange hover:scale-[1.03] active:scale-95 transition-all"
           >
             <Sparkles className="w-5 h-5" aria-hidden="true" />
             <span>Start Exploring</span>
@@ -133,7 +133,7 @@ export default function Navbar() {
                           ? 'bg-[#4C2FA0] text-white'
                           : 'bg-[#F3EEFF] text-[#4C2FA0]'
                         : isActive
-                        ? 'bg-[#38B86D] text-white'
+                        ? 'bg-[#1E6F4E] text-white'
                         : 'bg-[#F7FCF9] text-[#1E3A34] hover:bg-[#E9F9EE]'
                     }`}
                   >
@@ -148,7 +148,7 @@ export default function Navbar() {
           <a
             href="#worlds"
             onClick={() => setMobileOpen(false)}
-            className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-xl shadow-pill-orange"
+            className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#C43E27] hover:bg-[#A9321E] text-white font-display font-semibold text-xl shadow-pill-orange"
           >
             <Sparkles className="w-5 h-5" aria-hidden="true" />
             <span>Start Exploring</span>

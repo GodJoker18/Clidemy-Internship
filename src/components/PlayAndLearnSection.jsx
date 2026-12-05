@@ -136,7 +136,7 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
               onClick={handleSurpriseMe}
-              className="min-h-[56px] inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9676F6] hover:bg-[#825EEB] text-white font-display font-semibold text-[19px] shadow-md transition-all"
+              className="min-h-[56px] inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#5E3DC9] hover:bg-[#4C2FA0] text-white font-display font-semibold text-[19px] shadow-md transition-all"
             >
               <Dices className="w-6 h-6" aria-hidden="true" />
               <span>🎲 Surprise Me!</span>
@@ -287,7 +287,7 @@ export default function PlayAndLearnSection({ ageStage, onChangeAgeStage }) {
                 <button
                   type="button"
                   onClick={() => setShowAllGames((prev) => !prev)}
-                  className="min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#FF7E67] hover:bg-[#F56A51] text-white font-display font-semibold text-[19px] sm:text-[20px] shadow-pill-orange hover:scale-[1.03] active:scale-95 transition-all"
+                  className="min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#C43E27] hover:bg-[#A9321E] text-white font-display font-semibold text-[19px] sm:text-[20px] shadow-pill-orange hover:scale-[1.03] active:scale-95 transition-all"
                 >
                   <Grid className="w-6 h-6" aria-hidden="true" />
                   <span>

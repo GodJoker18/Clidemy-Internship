@@ -42,7 +42,7 @@ export default function HeroSection({ ageStage, onChangeAgeStage }) {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
               <a
                 href="#worlds"
-                className="w-full sm:w-auto min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[19px] sm:text-[20px] shadow-pill hover:scale-[1.03] active:scale-95 transition-all"
+                className="w-full sm:w-auto min-h-[58px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#1E6F4E] hover:bg-[#17573D] text-white font-display font-semibold text-[19px] sm:text-[20px] shadow-pill hover:scale-[1.03] active:scale-95 transition-all"
               >
                 <Compass className="w-6 h-6" aria-hidden="true" />
                 <span>Start My Adventure</span>
@@ -79,7 +79,7 @@ export default function HeroSection({ ageStage, onChangeAgeStage }) {
                 onClick={() => onChangeAgeStage('primary')}
                 className={`min-h-[48px] px-5 py-2 rounded-2xl text-[16px] font-extrabold transition-all ${
                   ageStage === 'primary'
-                    ? 'bg-[#38B86D] text-white shadow-sm'
+                    ? 'bg-[#1E6F4E] text-white shadow-sm'
                     : 'text-[#4A665F] hover:bg-[#E9F9EE]'
                 }`}
               >
@@ -104,7 +104,7 @@ export default function HeroSection({ ageStage, onChangeAgeStage }) {
               >
                 <img
                   src="/images/hero-earth-riya.webp"
-                  alt="Riya smiling beside a colourful animated green Earth filled with trees, flowers, butterflies, and friendly animals"
+                  alt="Riya smiling beside an illustrated Earth with trees, flowers, and animals"
                   fetchPriority="high"
                   decoding="async"
                   className="w-full h-auto object-cover aspect-[4/3]"

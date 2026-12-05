@@ -92,7 +92,7 @@ export default function LearningWorldsSection({ ageStage }) {
 
                 {/* Clear Big Explore Button */}
                 <span
-                  className={`w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full ${world.accentBg} text-white font-display font-semibold text-[18px] sm:text-[19px] shadow-md group-hover:brightness-105 transition-all`}
+                  className={`w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full ${world.accentBg} font-display font-semibold text-[18px] sm:text-[19px] shadow-md group-hover:brightness-105 transition-all`}
                 >
                   <span>{ctaText}</span>
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
@@ -166,7 +166,7 @@ export default function LearningWorldsSection({ ageStage }) {
                   <a
                     href="#play"
                     onClick={() => setSelectedWorld(null)}
-                    className="min-h-[54px] flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#38B86D] hover:bg-[#2DA45E] text-white font-display font-semibold text-[18px]"
+                    className="min-h-[54px] flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1E6F4E] hover:bg-[#17573D] text-white font-display font-semibold text-[18px]"
                   >
                     <Gamepad2 className="w-5 h-5" aria-hidden="true" />
                     <span>Play Game</span>
