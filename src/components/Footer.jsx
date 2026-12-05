@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, Globe, Youtube, Heart, ArrowUp } from 'lucide-react';
 import { ClidemyLogo } from './Decorations';
+import { getSafeExternalHttpsUrl } from '../utils/security';
 
 export default function Footer() {
   return (
@@ -57,6 +58,7 @@ export default function Footer() {
               <li><a href="#videos" className="inline-flex items-center min-h-[40px] hover:text-[#1E6F4E]">Watch &amp; Learn</a></li>
               <li><a href="#missions" className="inline-flex items-center min-h-[40px] hover:text-[#1E6F4E]">Earth Hero Missions</a></li>
               <li><a href="#parents" className="inline-flex items-center min-h-[40px] hover:text-[#1E6F4E]">For Parents</a></li>
+              <li><a href="#privacy" className="inline-flex items-center min-h-[40px] hover:text-[#1E6F4E]">Privacy Promise</a></li>
             </ul>
           </div>
 
@@ -74,7 +76,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://clidemy.com/"
+                  href={getSafeExternalHttpsUrl('https://clidemy.com/')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[40px] hover:text-[#1E6F4E]"
@@ -85,7 +87,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.youtube.com/results?search_query=CliDemy+The+Climate+Academy"
+                  href={getSafeExternalHttpsUrl('https://www.youtube.com/results?search_query=CliDemy+The+Climate+Academy')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[40px] hover:text-[#1E6F4E]"
